@@ -1,44 +1,44 @@
 # TogetherPrice
 
-Base inicial de desarrollo para la plataforma web TogetherPrice.
+Tienda web independiente con diseño oscuro, catálogo digital y conexión opcional a Shopify Storefront API.
 
-## Estado
+## Estado actual
 
-Este repositorio contiene un esqueleto mínimo de Node.js para comenzar el desarrollo. Todavía no incluye una tienda Shopify, credenciales, pagos ni despliegue a producción.
+La rama `feature/storefront` contiene la primera interfaz responsive de TogetherPrice:
+- Portada y navegación.
+- Catálogo inicial de demostración (Netflix, Disney+, Prime Video, HBO Max y Crunchyroll).
+- Búsqueda y filtros.
+- Carrito lateral y cálculo del subtotal.
+- Capa de integración para consultar productos de Shopify y crear el carrito de checkout.
 
-## Requisitos
+La vista de demostración no procesa pagos. Para habilitar productos reales y checkout, se debe configurar Shopify.
 
-- Node.js 20 o superior
-- npm
+## Ejecutar localmente
 
-## Desarrollo local
+Como es una web estática, puedes abrir `index.html` en el navegador o servir la carpeta con cualquier servidor estático local.
 
-```bash
-npm test
-npm run check
-```
+## Conectar Shopify
 
-## Automatización
+1. En Shopify, configura el canal/app que habilite Storefront API y crea un token de acceso público Storefront.
+2. Copia `shopify-config.example.js` como `shopify-config.js`.
+3. En `shopify-config.js`, configura el dominio `*.myshopify.com`, el token público y la versión de API.
+4. Publica en un hosting HTTPS y verifica que los productos tengan variantes disponibles para la venta.
 
-GitHub Actions ejecuta comprobaciones de sintaxis y pruebas al hacer push a `main`, al abrir o actualizar pull requests hacia `main`, y manualmente desde la pestaña Actions.
+La tienda consulta productos mediante Storefront API y crea un carrito que redirige al checkout alojado por Shopify. No se usa Admin API desde el navegador.
 
-## Estructura
+**Seguridad:** nunca incluyas contraseñas, claves privadas ni tokens de Admin API en archivos del frontend. El token Storefront público está diseñado para uso en el cliente, pero debe limitarse a los permisos necesarios.
 
-- `src/components/`: componentes reutilizables.
-- `src/pages/`: páginas y vistas.
-- `src/styles/`: estilos.
-- `src/services/`: servicios e integraciones.
-- `public/`: recursos estáticos.
-- `tests/`: pruebas automatizadas.
+## Archivos principales
 
-## Próximos pasos
+- `index.html`: estructura de la tienda.
+- `styles.css`: diseño responsive oscuro.
+- `app.js`: catálogo, carrito y comunicación Storefront API.
+- `shopify-config.example.js`: plantilla de configuración.
 
-1. Definir si el frontend será una aplicación independiente o un tema/extensión de Shopify.
-2. Elegir la arquitectura y las tecnologías.
-3. Implementar diseño, catálogo y flujo de compra conforme a las capacidades y condiciones de las plataformas autorizadas.
-4. Configurar secretos de forma segura cuando existan integraciones.
-5. Añadir despliegue solo después de validar el entorno de destino.
+## Pendiente antes de producción
 
-## Seguridad
-
-No subas claves API, contraseñas, tokens ni archivos `.env` al repositorio.
+- Configurar el dominio real de Shopify y el token Storefront público.
+- Sustituir precios y textos de demostración por los productos y condiciones reales de venta.
+- Validar permisos, disponibilidad, impuestos, moneda, envíos y políticas aplicables.
+- Probar el checkout en el entorno de Shopify.
+- Configurar hosting y dominio HTTPS.
