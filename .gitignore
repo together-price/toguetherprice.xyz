@@ -7,3 +7,6 @@ Thumbs.db
 coverage/
 dist/
 build/
+
+# Local storefront configuration (contains the public Storefront API token)
+shopify-config.js
