@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="TogetherPrice: descubre planes y productos digitales en un solo lugar.">
+  <title>TogetherPrice — Tu entretenimiento, a tu manera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./shopify-config.js"></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="announcement">ENTRETENIMIENTO DIGITAL <span>·</span> Todo en un solo lugar</div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="TogetherPrice inicio"><span class="brand-mark">T</span><span>Together<span class="brand-light">Price</span></span></a>
+    <nav class="desktop-nav" aria-label="Navegación principal">
+      <a href="#catalogo">Catálogo</a><a href="#como-funciona">Cómo funciona</a><a href="#ayuda">Ayuda</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button search-toggle" aria-label="Buscar" id="search-toggle">⌕</button>
+      <button class="cart-button" id="open-cart" aria-label="Abrir carrito">Carrito <span id="cart-count">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> TU UNIVERSO DIGITAL</div>
+        <h1>Todo lo que te gusta.<br><span>En un solo lugar.</span></h1>
+        <p>Explora opciones de entretenimiento digital y encuentra el plan que va contigo.</p>
+        <a class="primary-button" href="#catalogo">Explorar catálogo <span>↗</span></a>
+        <div class="hero-note"><span class="check">✓</span> Compra sencilla · Atención cercana</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="floating-card card-main"><div class="mini-label">TU PRÓXIMO FAVORITO</div><div class="play-icon">▶</div><div class="art-title">ENTRETENIMIENTO<br> SIN LÍMITES</div><div class="art-footer">TOGETHERPRICE <span>✦</span></div></div>
+        <div class="floating-card card-small small-one">STREAM<span>+</span></div>
+        <div class="floating-card card-small small-two">PLAY<span>✦</span></div>
+        <div class="sparkle sparkle-a">✦</div><div class="sparkle sparkle-b">✧</div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Ventajas"><div><b>01</b><span>Catálogo digital</span></div><div><b>02</b><span>Compra fácil</span></div><div><b>03</b><span>Soporte cercano</span></div></section>
+
+    <section class="catalog section-wrap" id="catalogo">
+      <div class="section-heading"><div><div class="eyebrow">DESCUBRE TU PRÓXIMA MARATÓN</div><h2>Explora el catálogo<span>.</span></h2></div><p>Encuentra tus plataformas favoritas<br>y revisa las opciones disponibles.</p></div>
+      <div class="catalog-tools">
+        <div class="filter-list" id="filters"><button class="filter-chip active" data-filter="Todos">Todos</button><button class="filter-chip" data-filter="Series y películas">Series y películas</button><button class="filter-chip" data-filter="Anime">Anime</button><button class="filter-chip" data-filter="Música">Música</button></div>
+        <label class="search-box" id="search-box"><span>⌕</span><input id="product-search" type="search" placeholder="Buscar plataforma..." aria-label="Buscar plataforma"></label>
+      </div>
+      <div class="product-grid" id="product-grid" aria-live="polite">
+        <article class="product-card skeleton"></article><article class="product-card skeleton"></article><article class="product-card skeleton"></article>
+      </div>
+      <p class="catalog-footnote" id="catalog-status">Cargando catálogo…</p>
+    </section>
+
+    <section class="how-section" id="como-funciona"><div class="section-wrap how-inner"><div><div class="eyebrow">ASÍ DE SIMPLE</div><h2>Tu próximo plan,<br><span>a unos clics.</span></h2></div><div class="steps"><article><b>01</b><h3>Explora</h3><p>Revisa las opciones disponibles en el catálogo.</p></article><article><b>02</b><h3>Elige</h3><p>Selecciona el producto y agrégalo al carrito.</p></article><article><b>03</b><h3>Continúa</h3><p>Finaliza tu compra de forma segura en Shopify.</p></article></div></div></section>
+    <section class="help-banner section-wrap" id="ayuda"><div><div class="eyebrow">¿NECESITAS UNA MANO?</div><h2>Estamos para ayudarte.</h2><p>Si tienes dudas sobre un producto, ponte en contacto con nuestro equipo.</p></div><a class="secondary-button" href="mailto:hola@toguetherprice.lat">Contactar soporte ↗</a></section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="#"><span class="brand-mark">T</span><span>Together<span class="brand-light">Price</span></span></a><span>© <span id="year"></span> TogetherPrice. Todos los derechos reservados.</span><span>Productos digitales sujetos a disponibilidad y condiciones del proveedor.</span></footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Carrito de compras" aria-hidden="true">
+    <div class="drawer-head"><div><div class="eyebrow">TU SELECCIÓN</div><h2>Tu carrito</h2></div><button class="icon-button" id="close-cart" aria-label="Cerrar carrito">×</button></div>
+    <div class="cart-items" id="cart-items"><div class="empty-cart">Tu carrito está esperando<br>por algo increíble. <span>✦</span></div></div>
+    <div class="cart-bottom"><div class="subtotal"><span>Subtotal</span><strong id="cart-subtotal">S/ 0.00</strong></div><button class="primary-button checkout-button" id="checkout-button" disabled>Continuar al pago <span>↗</span></button><small>El pago se procesará de forma segura en Shopify.</small></div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
