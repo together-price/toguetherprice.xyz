@@ -95,7 +95,6 @@ grid.addEventListener("click", event => {
   if (!button) return;
   const product = products.find(p => p.id === button.dataset.add);
   if (!product) return;
-  if (!shopifyReady || !product.variantId) return notify("Catálogo de demostración: conecta Shopify para habilitar compras.");
   const found = cart.find(item => item.id === product.id);
   if (found) found.quantity += 1;
   else cart.push({id:product.id,title:product.title,price:product.price,variantId:product.variantId,quantity:1});
